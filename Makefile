@@ -81,7 +81,9 @@ endif
 endif
 
 # Project sources
-C_SOURCES = $(SYS) Core/Src/main.c
+C_SOURCES = $(SYS) \
+            Core/Src/main.c \
+            Core/Src/init.c
 ASM_SOURCES = $(ASM)
 
 # Compiler binaries: use PATH or make GCC_PATH="C:/path/to/bin"

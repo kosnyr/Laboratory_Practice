@@ -1,0 +1,141 @@
+ARM GAS  C:\Users\user\AppData\Local\Temp\cc0QMkJP.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"init_pwm.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Core/Src/init_pwm.c"
+  20              		.section	.text.pwm_gpio_init,"ax",%progbits
+  21              		.align	1
+  22              		.global	pwm_gpio_init
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	pwm_gpio_init:
+  28              	.LFB130:
+   1:Core/Src/init_pwm.c **** #include "stm32f4xx.h"
+   2:Core/Src/init_pwm.c **** 
+   3:Core/Src/init_pwm.c **** void pwm_gpio_init(void)
+   4:Core/Src/init_pwm.c **** {
+  29              		.loc 1 4 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+   5:Core/Src/init_pwm.c ****     RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN |
+  34              		.loc 1 5 5 view .LVU1
+  35              		.loc 1 5 8 is_stmt 0 view .LVU2
+  36 0000 1A4B     		ldr	r3, .L2
+  37 0002 1A6B     		ldr	r2, [r3, #48]
+  38              		.loc 1 5 18 view .LVU3
+  39 0004 42F00702 		orr	r2, r2, #7
+  40 0008 1A63     		str	r2, [r3, #48]
+   6:Core/Src/init_pwm.c ****                      RCC_AHB1ENR_GPIOBEN | RCC_AHB1ENR_GPIOCEN;
+   7:Core/Src/init_pwm.c ****     (void)READ_REG(RCC->AHB1ENR);
+  41              		.loc 1 7 5 is_stmt 1 view .LVU4
+  42 000a 1B6B     		ldr	r3, [r3, #48]
+   8:Core/Src/init_pwm.c **** 
+   9:Core/Src/init_pwm.c ****     // Шесть внешних светодиодов: PC6-PC11, выходы Push-Pull.
+  10:Core/Src/init_pwm.c ****     WRITE_REG(GPIOC->BSRR, 0xFC0UL << 16);
+  43              		.loc 1 10 5 view .LVU5
+  44 000c 184B     		ldr	r3, .L2+4
+  45 000e 4FF07C62 		mov	r2, #264241152
+  46 0012 9A61     		str	r2, [r3, #24]
+  11:Core/Src/init_pwm.c ****     MODIFY_REG(GPIOC->MODER, 0xFFF000UL, 0x555000UL);
+  47              		.loc 1 11 5 view .LVU6
+ARM GAS  C:\Users\user\AppData\Local\Temp\cc0QMkJP.s 			page 2
+
+
+  48 0014 1A68     		ldr	r2, [r3]
+  49 0016 6FF31732 		bfc	r2, #12, #12
+  50 001a 42F4AA02 		orr	r2, r2, #5570560
+  51 001e 42F4A042 		orr	r2, r2, #20480
+  52 0022 1A60     		str	r2, [r3]
+  12:Core/Src/init_pwm.c ****     CLEAR_BIT(GPIOC->OTYPER, 0xFC0UL);
+  53              		.loc 1 12 5 view .LVU7
+  54 0024 5A68     		ldr	r2, [r3, #4]
+  55 0026 22F47C62 		bic	r2, r2, #4032
+  56 002a 5A60     		str	r2, [r3, #4]
+  13:Core/Src/init_pwm.c ****     CLEAR_BIT(GPIOC->OSPEEDR, 0xFFF000UL);
+  57              		.loc 1 13 5 view .LVU8
+  58 002c 9A68     		ldr	r2, [r3, #8]
+  59 002e 6FF31732 		bfc	r2, #12, #12
+  60 0032 9A60     		str	r2, [r3, #8]
+  14:Core/Src/init_pwm.c ****     CLEAR_BIT(GPIOC->PUPDR, 0xFFF000UL);
+  61              		.loc 1 14 5 view .LVU9
+  62 0034 DA68     		ldr	r2, [r3, #12]
+  63 0036 6FF31732 		bfc	r2, #12, #12
+  64 003a DA60     		str	r2, [r3, #12]
+  15:Core/Src/init_pwm.c **** 
+  16:Core/Src/init_pwm.c ****     // К1=D22/PB5, К2=D23/PB3, К3=D24/PA4, К4=D25/PB4.
+  17:Core/Src/init_pwm.c ****     // Кнопки замыкаются на 3,3 В. Внутренняя подтяжка к зе
+  18:Core/Src/init_pwm.c ****     CLEAR_BIT(GPIOA->MODER, 3UL << 8);
+  65              		.loc 1 18 5 view .LVU10
+  66 003c 0D4A     		ldr	r2, .L2+8
+  67 003e 1368     		ldr	r3, [r2]
+  68 0040 23F44073 		bic	r3, r3, #768
+  69 0044 1360     		str	r3, [r2]
+  19:Core/Src/init_pwm.c ****     MODIFY_REG(GPIOA->PUPDR, 3UL << 8, 2UL << 8);
+  70              		.loc 1 19 5 view .LVU11
+  71 0046 D368     		ldr	r3, [r2, #12]
+  72 0048 23F44073 		bic	r3, r3, #768
+  73 004c 43F40073 		orr	r3, r3, #512
+  74 0050 D360     		str	r3, [r2, #12]
+  20:Core/Src/init_pwm.c ****     CLEAR_BIT(GPIOB->MODER, (3UL << 6) | (3UL << 8) | (3UL << 10));
+  75              		.loc 1 20 5 view .LVU12
+  76 0052 02F58062 		add	r2, r2, #1024
+  77 0056 1368     		ldr	r3, [r2]
+  78 0058 23F47C63 		bic	r3, r3, #4032
+  79 005c 1360     		str	r3, [r2]
+  21:Core/Src/init_pwm.c ****     MODIFY_REG(GPIOB->PUPDR,
+  80              		.loc 1 21 5 view .LVU13
+  81 005e D368     		ldr	r3, [r2, #12]
+  82 0060 23F47C63 		bic	r3, r3, #4032
+  83 0064 43F42863 		orr	r3, r3, #2688
+  84 0068 D360     		str	r3, [r2, #12]
+  22:Core/Src/init_pwm.c ****                (3UL << 6) | (3UL << 8) | (3UL << 10),
+  23:Core/Src/init_pwm.c ****                (2UL << 6) | (2UL << 8) | (2UL << 10));
+  24:Core/Src/init_pwm.c **** }
+  85              		.loc 1 24 1 is_stmt 0 view .LVU14
+  86 006a 7047     		bx	lr
+  87              	.L3:
+  88              		.align	2
+  89              	.L2:
+  90 006c 00380240 		.word	1073887232
+  91 0070 00080240 		.word	1073874944
+ARM GAS  C:\Users\user\AppData\Local\Temp\cc0QMkJP.s 			page 3
+
+
+  92 0074 00000240 		.word	1073872896
+  93              		.cfi_endproc
+  94              	.LFE130:
+  96              		.text
+  97              	.Letext0:
+  98              		.file 2 "C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/machine/_default_ty
+  99              		.file 3 "C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/sys/_stdint.h"
+ 100              		.file 4 "CMSIS/Devices/STM32F4xx/Inc/STM32F429xx/stm32f429xx.h"
+ARM GAS  C:\Users\user\AppData\Local\Temp\cc0QMkJP.s 			page 4
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 init_pwm.c
+C:\Users\user\AppData\Local\Temp\cc0QMkJP.s:21     .text.pwm_gpio_init:00000000 $t
+C:\Users\user\AppData\Local\Temp\cc0QMkJP.s:27     .text.pwm_gpio_init:00000000 pwm_gpio_init
+C:\Users\user\AppData\Local\Temp\cc0QMkJP.s:90     .text.pwm_gpio_init:0000006c $d
+
+NO UNDEFINED SYMBOLS

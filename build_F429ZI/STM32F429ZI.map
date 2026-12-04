@@ -131,9 +131,12 @@ Discarded input sections
  .debug_frame   0x00000000       0x28 build_F429ZI/sysmem.o
  .ARM.attributes
                 0x00000000       0x34 build_F429ZI/sysmem.o
- .text          0x00000000        0x0 build_F429ZI/main.o
- .data          0x00000000        0x0 build_F429ZI/main.o
- .bss           0x00000000        0x0 build_F429ZI/main.o
+ .text          0x00000000        0x0 build_F429ZI/main_pwm.o
+ .data          0x00000000        0x0 build_F429ZI/main_pwm.o
+ .bss           0x00000000        0x0 build_F429ZI/main_pwm.o
+ .text          0x00000000        0x0 build_F429ZI/init_pwm.o
+ .data          0x00000000        0x0 build_F429ZI/init_pwm.o
+ .bss           0x00000000        0x0 build_F429ZI/init_pwm.o
  .text          0x00000000       0x14 build_F429ZI/startup_stm32f429xx.o
  .data          0x00000000        0x0 build_F429ZI/startup_stm32f429xx.o
  .bss           0x00000000        0x0 build_F429ZI/startup_stm32f429xx.o
@@ -422,7 +425,8 @@ LOAD C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eab
 LOAD build_F429ZI/system_stm32f4xx.o
 LOAD build_F429ZI/syscalls.o
 LOAD build_F429ZI/sysmem.o
-LOAD build_F429ZI/main.o
+LOAD build_F429ZI/main_pwm.o
+LOAD build_F429ZI/init_pwm.o
 LOAD build_F429ZI/startup_stm32f429xx.o
 LOAD C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a
 LOAD C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libm.a
@@ -448,7 +452,7 @@ LOAD C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eab
                 0x08000000                g_pfnVectors
                 0x080001ac                        . = ALIGN (0x4)
 
-.text           0x080001ac      0x10c
+.text           0x080001ac      0x260
                 0x080001ac                        . = ALIGN (0x4)
  *(.text)
  *(.text*)
@@ -459,194 +463,200 @@ LOAD C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eab
  .text.SystemInit
                 0x080001ec       0x14 build_F429ZI/system_stm32f4xx.o
                 0x080001ec                SystemInit
- .text.main     0x08000200        0x2 build_F429ZI/main.o
-                0x08000200                main
- *fill*         0x08000202        0x2 
+ .text.delay    0x08000200       0x16 build_F429ZI/main_pwm.o
+                0x08000200                delay
+ *fill*         0x08000216        0x2 
+ .text.main     0x08000218       0xc8 build_F429ZI/main_pwm.o
+                0x08000218                main
+ .text.pwm_gpio_init
+                0x080002e0       0x78 build_F429ZI/init_pwm.o
+                0x080002e0                pwm_gpio_init
  .text.Reset_Handler
-                0x08000204       0x50 build_F429ZI/startup_stm32f429xx.o
-                0x08000204                Reset_Handler
+                0x08000358       0x50 build_F429ZI/startup_stm32f429xx.o
+                0x08000358                Reset_Handler
  .text.Default_Handler
-                0x08000254        0x2 build_F429ZI/startup_stm32f429xx.o
-                0x08000254                RTC_Alarm_IRQHandler
-                0x08000254                HASH_RNG_IRQHandler
-                0x08000254                EXTI2_IRQHandler
-                0x08000254                TIM8_CC_IRQHandler
-                0x08000254                DebugMon_Handler
-                0x08000254                UART8_IRQHandler
-                0x08000254                SPI4_IRQHandler
-                0x08000254                TIM1_CC_IRQHandler
-                0x08000254                DMA2_Stream5_IRQHandler
-                0x08000254                HardFault_Handler
-                0x08000254                DMA1_Stream5_IRQHandler
-                0x08000254                SysTick_Handler
-                0x08000254                PVD_IRQHandler
-                0x08000254                SDIO_IRQHandler
-                0x08000254                TAMP_STAMP_IRQHandler
-                0x08000254                PendSV_Handler
-                0x08000254                NMI_Handler
-                0x08000254                CAN2_RX1_IRQHandler
-                0x08000254                EXTI3_IRQHandler
-                0x08000254                TIM8_TRG_COM_TIM14_IRQHandler
-                0x08000254                TIM1_UP_TIM10_IRQHandler
-                0x08000254                TIM8_UP_TIM13_IRQHandler
-                0x08000254                I2C3_ER_IRQHandler
-                0x08000254                EXTI0_IRQHandler
-                0x08000254                I2C2_EV_IRQHandler
-                0x08000254                DMA1_Stream2_IRQHandler
-                0x08000254                CAN1_RX0_IRQHandler
-                0x08000254                FPU_IRQHandler
-                0x08000254                OTG_HS_WKUP_IRQHandler
-                0x08000254                UsageFault_Handler
-                0x08000254                LTDC_ER_IRQHandler
-                0x08000254                CAN2_SCE_IRQHandler
-                0x08000254                DMA2_Stream2_IRQHandler
-                0x08000254                SPI1_IRQHandler
-                0x08000254                TIM6_DAC_IRQHandler
-                0x08000254                TIM1_BRK_TIM9_IRQHandler
-                0x08000254                DCMI_IRQHandler
-                0x08000254                CAN2_RX0_IRQHandler
-                0x08000254                DMA2_Stream3_IRQHandler
-                0x08000254                USART6_IRQHandler
-                0x08000254                USART3_IRQHandler
-                0x08000254                CAN1_RX1_IRQHandler
-                0x08000254                UART5_IRQHandler
-                0x08000254                DMA2_Stream0_IRQHandler
-                0x08000254                TIM4_IRQHandler
-                0x08000254                I2C1_EV_IRQHandler
-                0x08000254                DMA1_Stream6_IRQHandler
-                0x08000254                DMA1_Stream1_IRQHandler
-                0x08000254                UART4_IRQHandler
-                0x08000254                TIM3_IRQHandler
-                0x08000254                RCC_IRQHandler
-                0x08000254                TIM8_BRK_TIM12_IRQHandler
-                0x08000254                Default_Handler
-                0x08000254                EXTI15_10_IRQHandler
-                0x08000254                ADC_IRQHandler
-                0x08000254                DMA1_Stream7_IRQHandler
-                0x08000254                SPI5_IRQHandler
-                0x08000254                TIM7_IRQHandler
-                0x08000254                CAN2_TX_IRQHandler
-                0x08000254                TIM5_IRQHandler
-                0x08000254                DMA2_Stream7_IRQHandler
-                0x08000254                I2C3_EV_IRQHandler
-                0x08000254                EXTI9_5_IRQHandler
-                0x08000254                RTC_WKUP_IRQHandler
-                0x08000254                LTDC_IRQHandler
-                0x08000254                ETH_WKUP_IRQHandler
-                0x08000254                SPI2_IRQHandler
-                0x08000254                OTG_HS_EP1_IN_IRQHandler
-                0x08000254                MemManage_Handler
-                0x08000254                DMA1_Stream0_IRQHandler
-                0x08000254                CAN1_TX_IRQHandler
-                0x08000254                SVC_Handler
-                0x08000254                EXTI4_IRQHandler
-                0x08000254                ETH_IRQHandler
-                0x08000254                OTG_HS_EP1_OUT_IRQHandler
-                0x08000254                WWDG_IRQHandler
-                0x08000254                SPI6_IRQHandler
-                0x08000254                TIM2_IRQHandler
-                0x08000254                OTG_FS_WKUP_IRQHandler
-                0x08000254                TIM1_TRG_COM_TIM11_IRQHandler
-                0x08000254                OTG_HS_IRQHandler
-                0x08000254                DMA2D_IRQHandler
-                0x08000254                EXTI1_IRQHandler
-                0x08000254                UART7_IRQHandler
-                0x08000254                USART2_IRQHandler
-                0x08000254                I2C2_ER_IRQHandler
-                0x08000254                DMA2_Stream1_IRQHandler
-                0x08000254                CAN1_SCE_IRQHandler
-                0x08000254                FLASH_IRQHandler
-                0x08000254                DMA2_Stream4_IRQHandler
-                0x08000254                BusFault_Handler
-                0x08000254                USART1_IRQHandler
-                0x08000254                OTG_FS_IRQHandler
-                0x08000254                SPI3_IRQHandler
-                0x08000254                DMA1_Stream4_IRQHandler
-                0x08000254                I2C1_ER_IRQHandler
-                0x08000254                FMC_IRQHandler
-                0x08000254                DMA2_Stream6_IRQHandler
-                0x08000254                SAI1_IRQHandler
-                0x08000254                DMA1_Stream3_IRQHandler
- *fill*         0x08000256        0x2 
+                0x080003a8        0x2 build_F429ZI/startup_stm32f429xx.o
+                0x080003a8                RTC_Alarm_IRQHandler
+                0x080003a8                HASH_RNG_IRQHandler
+                0x080003a8                EXTI2_IRQHandler
+                0x080003a8                TIM8_CC_IRQHandler
+                0x080003a8                DebugMon_Handler
+                0x080003a8                UART8_IRQHandler
+                0x080003a8                SPI4_IRQHandler
+                0x080003a8                TIM1_CC_IRQHandler
+                0x080003a8                DMA2_Stream5_IRQHandler
+                0x080003a8                HardFault_Handler
+                0x080003a8                DMA1_Stream5_IRQHandler
+                0x080003a8                SysTick_Handler
+                0x080003a8                PVD_IRQHandler
+                0x080003a8                SDIO_IRQHandler
+                0x080003a8                TAMP_STAMP_IRQHandler
+                0x080003a8                PendSV_Handler
+                0x080003a8                NMI_Handler
+                0x080003a8                CAN2_RX1_IRQHandler
+                0x080003a8                EXTI3_IRQHandler
+                0x080003a8                TIM8_TRG_COM_TIM14_IRQHandler
+                0x080003a8                TIM1_UP_TIM10_IRQHandler
+                0x080003a8                TIM8_UP_TIM13_IRQHandler
+                0x080003a8                I2C3_ER_IRQHandler
+                0x080003a8                EXTI0_IRQHandler
+                0x080003a8                I2C2_EV_IRQHandler
+                0x080003a8                DMA1_Stream2_IRQHandler
+                0x080003a8                CAN1_RX0_IRQHandler
+                0x080003a8                FPU_IRQHandler
+                0x080003a8                OTG_HS_WKUP_IRQHandler
+                0x080003a8                UsageFault_Handler
+                0x080003a8                LTDC_ER_IRQHandler
+                0x080003a8                CAN2_SCE_IRQHandler
+                0x080003a8                DMA2_Stream2_IRQHandler
+                0x080003a8                SPI1_IRQHandler
+                0x080003a8                TIM6_DAC_IRQHandler
+                0x080003a8                TIM1_BRK_TIM9_IRQHandler
+                0x080003a8                DCMI_IRQHandler
+                0x080003a8                CAN2_RX0_IRQHandler
+                0x080003a8                DMA2_Stream3_IRQHandler
+                0x080003a8                USART6_IRQHandler
+                0x080003a8                USART3_IRQHandler
+                0x080003a8                CAN1_RX1_IRQHandler
+                0x080003a8                UART5_IRQHandler
+                0x080003a8                DMA2_Stream0_IRQHandler
+                0x080003a8                TIM4_IRQHandler
+                0x080003a8                I2C1_EV_IRQHandler
+                0x080003a8                DMA1_Stream6_IRQHandler
+                0x080003a8                DMA1_Stream1_IRQHandler
+                0x080003a8                UART4_IRQHandler
+                0x080003a8                TIM3_IRQHandler
+                0x080003a8                RCC_IRQHandler
+                0x080003a8                TIM8_BRK_TIM12_IRQHandler
+                0x080003a8                Default_Handler
+                0x080003a8                EXTI15_10_IRQHandler
+                0x080003a8                ADC_IRQHandler
+                0x080003a8                DMA1_Stream7_IRQHandler
+                0x080003a8                SPI5_IRQHandler
+                0x080003a8                TIM7_IRQHandler
+                0x080003a8                CAN2_TX_IRQHandler
+                0x080003a8                TIM5_IRQHandler
+                0x080003a8                DMA2_Stream7_IRQHandler
+                0x080003a8                I2C3_EV_IRQHandler
+                0x080003a8                EXTI9_5_IRQHandler
+                0x080003a8                RTC_WKUP_IRQHandler
+                0x080003a8                LTDC_IRQHandler
+                0x080003a8                ETH_WKUP_IRQHandler
+                0x080003a8                SPI2_IRQHandler
+                0x080003a8                OTG_HS_EP1_IN_IRQHandler
+                0x080003a8                MemManage_Handler
+                0x080003a8                DMA1_Stream0_IRQHandler
+                0x080003a8                CAN1_TX_IRQHandler
+                0x080003a8                SVC_Handler
+                0x080003a8                EXTI4_IRQHandler
+                0x080003a8                ETH_IRQHandler
+                0x080003a8                OTG_HS_EP1_OUT_IRQHandler
+                0x080003a8                WWDG_IRQHandler
+                0x080003a8                SPI6_IRQHandler
+                0x080003a8                TIM2_IRQHandler
+                0x080003a8                OTG_FS_WKUP_IRQHandler
+                0x080003a8                TIM1_TRG_COM_TIM11_IRQHandler
+                0x080003a8                OTG_HS_IRQHandler
+                0x080003a8                DMA2D_IRQHandler
+                0x080003a8                EXTI1_IRQHandler
+                0x080003a8                UART7_IRQHandler
+                0x080003a8                USART2_IRQHandler
+                0x080003a8                I2C2_ER_IRQHandler
+                0x080003a8                DMA2_Stream1_IRQHandler
+                0x080003a8                CAN1_SCE_IRQHandler
+                0x080003a8                FLASH_IRQHandler
+                0x080003a8                DMA2_Stream4_IRQHandler
+                0x080003a8                BusFault_Handler
+                0x080003a8                USART1_IRQHandler
+                0x080003a8                OTG_FS_IRQHandler
+                0x080003a8                SPI3_IRQHandler
+                0x080003a8                DMA1_Stream4_IRQHandler
+                0x080003a8                I2C1_ER_IRQHandler
+                0x080003a8                FMC_IRQHandler
+                0x080003a8                DMA2_Stream6_IRQHandler
+                0x080003a8                SAI1_IRQHandler
+                0x080003a8                DMA1_Stream3_IRQHandler
+ *fill*         0x080003aa        0x2 
  .text.__libc_init_array
-                0x08000258       0x48 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-init.o)
-                0x08000258                __libc_init_array
+                0x080003ac       0x48 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-init.o)
+                0x080003ac                __libc_init_array
  *(.glue_7)
- .glue_7        0x080002a0        0x0 linker stubs
+ .glue_7        0x080003f4        0x0 linker stubs
  *(.glue_7t)
- .glue_7t       0x080002a0        0x0 linker stubs
+ .glue_7t       0x080003f4        0x0 linker stubs
  *(.eh_frame)
- .eh_frame      0x080002a0        0x0 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/crtbegin.o
+ .eh_frame      0x080003f4        0x0 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/crtbegin.o
  *(.init)
- .init          0x080002a0        0x4 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/crti.o
-                0x080002a0                _init
- .init          0x080002a4        0x8 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/crtn.o
+ .init          0x080003f4        0x4 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/crti.o
+                0x080003f4                _init
+ .init          0x080003f8        0x8 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/crtn.o
  *(.fini)
- .fini          0x080002ac        0x4 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/crti.o
-                0x080002ac                _fini
- .fini          0x080002b0        0x8 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/crtn.o
-                0x080002b8                        . = ALIGN (0x4)
-                0x080002b8                        _etext = .
+ .fini          0x08000400        0x4 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/crti.o
+                0x08000400                _fini
+ .fini          0x08000404        0x8 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/crtn.o
+                0x0800040c                        . = ALIGN (0x4)
+                0x0800040c                        _etext = .
 
-.vfp11_veneer   0x080002b8        0x0
- .vfp11_veneer  0x080002b8        0x0 linker stubs
+.vfp11_veneer   0x0800040c        0x0
+ .vfp11_veneer  0x0800040c        0x0 linker stubs
 
-.v4_bx          0x080002b8        0x0
- .v4_bx         0x080002b8        0x0 linker stubs
+.v4_bx          0x0800040c        0x0
+ .v4_bx         0x0800040c        0x0 linker stubs
 
-.iplt           0x080002b8        0x0
- .iplt          0x080002b8        0x0 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/crtbegin.o
+.iplt           0x0800040c        0x0
+ .iplt          0x0800040c        0x0 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/crtbegin.o
 
-.rel.dyn        0x080002b8        0x0
- .rel.iplt      0x080002b8        0x0 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/crtbegin.o
-
-.rodata         0x080002b8        0x0
-                0x080002b8                        . = ALIGN (0x4)
+.rodata         0x0800040c       0x14
+                0x0800040c                        . = ALIGN (0x4)
  *(.rodata)
+ .rodata        0x0800040c       0x14 build_F429ZI/main_pwm.o
  *(.rodata*)
-                0x080002b8                        . = ALIGN (0x4)
+                0x08000420                        . = ALIGN (0x4)
+
+.rel.dyn        0x08000420        0x0
+ .rel.iplt      0x08000420        0x0 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/crtbegin.o
 
 .ARM.extab
  *(.ARM.extab* .gnu.linkonce.armextab.*)
 
-.ARM            0x080002b8        0x0
-                0x080002b8                        __exidx_start = .
+.ARM            0x08000420        0x0
+                0x08000420                        __exidx_start = .
  *(.ARM.exidx*)
-                0x080002b8                        __exidx_end = .
+                0x08000420                        __exidx_end = .
 
-.preinit_array  0x080002b8        0x0
-                0x080002b8                        PROVIDE (__preinit_array_start = .)
+.preinit_array  0x08000420        0x0
+                0x08000420                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array*)
-                0x080002b8                        PROVIDE (__preinit_array_end = .)
+                0x08000420                        PROVIDE (__preinit_array_end = .)
 
-.init_array     0x080002b8        0x4
-                0x080002b8                        PROVIDE (__init_array_start = .)
+.init_array     0x08000420        0x4
+                0x08000420                        PROVIDE (__init_array_start = .)
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array*)
- .init_array    0x080002b8        0x4 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/crtbegin.o
-                0x080002bc                        PROVIDE (__init_array_end = .)
+ .init_array    0x08000420        0x4 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/crtbegin.o
+                0x08000424                        PROVIDE (__init_array_end = .)
 
-.fini_array     0x080002bc        0x4
-                0x080002bc                        PROVIDE (__fini_array_start = .)
+.fini_array     0x08000424        0x4
+                0x08000424                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_NAME(.fini_array.*))
  *(.fini_array*)
- .fini_array    0x080002bc        0x4 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/crtbegin.o
-                0x080002c0                        PROVIDE (__fini_array_end = .)
-                0x080002c0                        _sidata = LOADADDR (.data)
+ .fini_array    0x08000424        0x4 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/crtbegin.o
+                0x08000428                        PROVIDE (__fini_array_end = .)
+                0x08000428                        _sidata = LOADADDR (.data)
 
-.data           0x20000000        0x0 load address 0x080002c0
+.data           0x20000000        0x0 load address 0x08000428
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _sdata = .
  *(.data)
  *(.data*)
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _edata = .
-                0x080002c0                        _siccmram = LOADADDR (.ccmram)
+                0x08000428                        _siccmram = LOADADDR (.ccmram)
 
-.igot.plt       0x20000000        0x0 load address 0x080002c0
+.igot.plt       0x20000000        0x0 load address 0x08000428
  .igot.plt      0x20000000        0x0 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/crtbegin.o
 
-.ccmram         0x10000000        0x0 load address 0x080002c0
+.ccmram         0x10000000        0x0 load address 0x08000428
                 0x10000000                        . = ALIGN (0x4)
                 0x10000000                        _sccmram = .
  *(.ccmram)
@@ -696,13 +706,15 @@ LOAD C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eab
  .ARM.attributes
                 0x00000056       0x34 build_F429ZI/system_stm32f4xx.o
  .ARM.attributes
-                0x0000008a       0x34 build_F429ZI/main.o
+                0x0000008a       0x34 build_F429ZI/main_pwm.o
  .ARM.attributes
-                0x000000be       0x21 build_F429ZI/startup_stm32f429xx.o
+                0x000000be       0x34 build_F429ZI/init_pwm.o
  .ARM.attributes
-                0x000000df       0x34 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-init.o)
+                0x000000f2       0x21 build_F429ZI/startup_stm32f429xx.o
  .ARM.attributes
-                0x00000113       0x22 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/crtn.o
+                0x00000113       0x34 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-init.o)
+ .ARM.attributes
+                0x00000147       0x22 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/crtn.o
 OUTPUT(build_F429ZI/STM32F429ZI.elf elf32-littlearm)
 LOAD linker stubs
 LOAD C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc.a
@@ -713,49 +725,59 @@ LOAD C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eab
  .comment       0x00000000       0x39 C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/crtbegin.o
                                  0x3a (size before relaxing)
  .comment       0x00000039       0x3a build_F429ZI/system_stm32f4xx.o
- .comment       0x00000039       0x3a build_F429ZI/main.o
+ .comment       0x00000039       0x3a build_F429ZI/main_pwm.o
+ .comment       0x00000039       0x3a build_F429ZI/init_pwm.o
  .comment       0x00000039       0x3a C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-init.o)
 
-.debug_info     0x00000000      0x649
+.debug_info     0x00000000      0xc44
  .debug_info    0x00000000      0x5ce build_F429ZI/system_stm32f4xx.o
- .debug_info    0x000005ce       0x4b build_F429ZI/main.o
- .debug_info    0x00000619       0x30 build_F429ZI/startup_stm32f429xx.o
+ .debug_info    0x000005ce      0x2bb build_F429ZI/main_pwm.o
+ .debug_info    0x00000889      0x38b build_F429ZI/init_pwm.o
+ .debug_info    0x00000c14       0x30 build_F429ZI/startup_stm32f429xx.o
 
-.debug_abbrev   0x00000000      0x175
+.debug_abbrev   0x00000000      0x34e
  .debug_abbrev  0x00000000      0x11b build_F429ZI/system_stm32f4xx.o
- .debug_abbrev  0x0000011b       0x3d build_F429ZI/main.o
- .debug_abbrev  0x00000158       0x1d build_F429ZI/startup_stm32f429xx.o
+ .debug_abbrev  0x0000011b      0x168 build_F429ZI/main_pwm.o
+ .debug_abbrev  0x00000283       0xae build_F429ZI/init_pwm.o
+ .debug_abbrev  0x00000331       0x1d build_F429ZI/startup_stm32f429xx.o
 
-.debug_loc      0x00000000      0x181
+.debug_loc      0x00000000      0x380
  .debug_loc     0x00000000      0x181 build_F429ZI/system_stm32f4xx.o
+ .debug_loc     0x00000181      0x1ff build_F429ZI/main_pwm.o
 
-.debug_aranges  0x00000000       0x70
+.debug_aranges  0x00000000       0x98
  .debug_aranges
                 0x00000000       0x28 build_F429ZI/system_stm32f4xx.o
  .debug_aranges
-                0x00000028       0x20 build_F429ZI/main.o
+                0x00000028       0x28 build_F429ZI/main_pwm.o
  .debug_aranges
-                0x00000048       0x28 build_F429ZI/startup_stm32f429xx.o
+                0x00000050       0x20 build_F429ZI/init_pwm.o
+ .debug_aranges
+                0x00000070       0x28 build_F429ZI/startup_stm32f429xx.o
 
-.debug_ranges   0x00000000       0x48
+.debug_ranges   0x00000000       0x78
  .debug_ranges  0x00000000       0x18 build_F429ZI/system_stm32f4xx.o
- .debug_ranges  0x00000018       0x10 build_F429ZI/main.o
- .debug_ranges  0x00000028       0x20 build_F429ZI/startup_stm32f429xx.o
+ .debug_ranges  0x00000018       0x30 build_F429ZI/main_pwm.o
+ .debug_ranges  0x00000048       0x10 build_F429ZI/init_pwm.o
+ .debug_ranges  0x00000058       0x20 build_F429ZI/startup_stm32f429xx.o
 
-.debug_line     0x00000000      0x34c
+.debug_line     0x00000000      0x6a9
  .debug_line    0x00000000      0x27c build_F429ZI/system_stm32f4xx.o
- .debug_line    0x0000027c       0x46 build_F429ZI/main.o
- .debug_line    0x000002c2       0x8a build_F429ZI/startup_stm32f429xx.o
+ .debug_line    0x0000027c      0x253 build_F429ZI/main_pwm.o
+ .debug_line    0x000004cf      0x150 build_F429ZI/init_pwm.o
+ .debug_line    0x0000061f       0x8a build_F429ZI/startup_stm32f429xx.o
 
-.debug_str      0x00000000      0x377
- .debug_str     0x00000000      0x377 build_F429ZI/system_stm32f4xx.o
+.debug_str      0x00000000      0x410
+ .debug_str     0x00000000      0x410 build_F429ZI/system_stm32f4xx.o
                                 0x363 (size before relaxing)
- .debug_str     0x00000377       0xd4 build_F429ZI/main.o
- .debug_str     0x00000377       0x6d build_F429ZI/startup_stm32f429xx.o
+ .debug_str     0x00000410      0x1f1 build_F429ZI/main_pwm.o
+ .debug_str     0x00000410      0x2ba build_F429ZI/init_pwm.o
+ .debug_str     0x00000410       0x6d build_F429ZI/startup_stm32f429xx.o
 
-.debug_frame    0x00000000       0x50
+.debug_frame    0x00000000       0x9c
  .debug_frame   0x00000000       0x30 build_F429ZI/system_stm32f4xx.o
- .debug_frame   0x00000030       0x20 build_F429ZI/main.o
+ .debug_frame   0x00000030       0x4c build_F429ZI/main_pwm.o
+ .debug_frame   0x0000007c       0x20 build_F429ZI/init_pwm.o
 
 Cross Reference Table
 
@@ -1036,6 +1058,7 @@ _write_r                                          C:/STM/Tools/xpack-arm-none-ea
                                                   C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-stdio.o)
 atexit                                            C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-atexit.o)
                                                   C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/crt0.o
+delay                                             build_F429ZI/main_pwm.o
 environ                                           build_F429ZI/syscalls.o
 errno                                             C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-reent.o)
                                                   C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-sbrkr.o)
@@ -1049,11 +1072,13 @@ fflush                                            C:/STM/Tools/xpack-arm-none-ea
 g_pfnVectors                                      build_F429ZI/startup_stm32f429xx.o
 hardware_init_hook                                C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/crt0.o
 initialise_monitor_handles                        build_F429ZI/syscalls.o
-main                                              build_F429ZI/main.o
+main                                              build_F429ZI/main_pwm.o
                                                   build_F429ZI/startup_stm32f429xx.o
                                                   C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/crt0.o
 malloc                                            C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-__atexit.o)
 memset                                            C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-memset.o)
                                                   C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-findfp.o)
                                                   C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/crt0.o
+pwm_gpio_init                                     build_F429ZI/init_pwm.o
+                                                  build_F429ZI/main_pwm.o
 software_init_hook                                C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/crt0.o

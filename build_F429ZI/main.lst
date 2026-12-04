@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\user\AppData\Local\Temp\ccn2iAxp.s 			page 1
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccprk0P2.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -27,33 +27,284 @@ ARM GAS  C:\Users\user\AppData\Local\Temp\ccn2iAxp.s 			page 1
   24              		.thumb
   25              		.thumb_func
   27              	main:
-  28              	.LFB0:
-   1:Core/Src/main.c **** int main(void){
-  29              		.loc 1 1 15 view -0
+  28              	.LFB130:
+   1:Core/Src/main.c **** #include "stm32f4xx.h"
+   2:Core/Src/main.c **** 
+   3:Core/Src/main.c **** void init_mem(void);
+   4:Core/Src/main.c **** void init_macros(void);
+   5:Core/Src/main.c **** void init_cmsis(void);
+   6:Core/Src/main.c **** 
+   7:Core/Src/main.c **** #define REG32(A) (*(volatile uint32_t *)(A))
+   8:Core/Src/main.c **** #define MY_AIN   REG32(0x40020010UL)
+   9:Core/Src/main.c **** #define MY_BIN   REG32(0x40020410UL)
+  10:Core/Src/main.c **** #define MY_BSRR  REG32(0x40020418UL)
+  11:Core/Src/main.c **** 
+  12:Core/Src/main.c **** int main(void)
+  13:Core/Src/main.c **** {
+  29              		.loc 1 13 1 view -0
   30              		.cfi_startproc
-  31              		@ Volatile: function does not return.
-  32              		@ args = 0, pretend = 0, frame = 0
-  33              		@ frame_needed = 0, uses_anonymous_args = 0
-  34              		@ link register save eliminated.
-  35              	.L2:
-   2:Core/Src/main.c ****     while(1){
-  36              		.loc 1 2 5 view .LVU1
-   3:Core/Src/main.c **** 
-   4:Core/Src/main.c ****     }
-  37              		.loc 1 4 5 view .LVU2
-   2:Core/Src/main.c ****     while(1){
-  38              		.loc 1 2 10 view .LVU3
-  39 0000 FEE7     		b	.L2
-  40              		.cfi_endproc
-  41              	.LFE0:
-  43              		.text
-  44              	.Letext0:
-ARM GAS  C:\Users\user\AppData\Local\Temp\ccn2iAxp.s 			page 2
+  31              		@ args = 0, pretend = 0, frame = 24
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33 0000 10B5     		push	{r4, lr}
+  34              	.LCFI0:
+  35              		.cfi_def_cfa_offset 8
+  36              		.cfi_offset 4, -8
+  37              		.cfi_offset 14, -4
+  38 0002 86B0     		sub	sp, sp, #24
+  39              	.LCFI1:
+  40              		.cfi_def_cfa_offset 32
+  14:Core/Src/main.c ****     const uint32_t method = 1; // ВЫБОР: 1 — память, 2 — макросы, 3 — CMSIS
+  41              		.loc 1 14 5 view .LVU1
+  42              	.LVL0:
+  15:Core/Src/main.c ****     const uint32_t led[] = {1UL, 128UL, 16384UL}; // PB0, PB7, PB14.
+  43              		.loc 1 15 5 view .LVU2
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccprk0P2.s 			page 2
+
+
+  44              		.loc 1 15 20 is_stmt 0 view .LVU3
+  45 0004 284B     		ldr	r3, .L9
+  46 0006 93E80700 		ldm	r3, {r0, r1, r2}
+  47 000a 06AB     		add	r3, sp, #24
+  48 000c 03E90700 		stmdb	r3, {r0, r1, r2}
+  16:Core/Src/main.c ****     uint32_t mode = 0, previous = 0;
+  49              		.loc 1 16 5 is_stmt 1 view .LVU4
+  50              	.LVL1:
+  17:Core/Src/main.c **** 
+  18:Core/Src/main.c ****     if (method == 1) init_mem();
+  51              		.loc 1 18 5 view .LVU5
+  52              		.loc 1 18 22 discriminator 1 view .LVU6
+  53 0010 FFF7FEFF 		bl	init_mem
+  54              	.LVL2:
+  16:Core/Src/main.c ****     uint32_t mode = 0, previous = 0;
+  55              		.loc 1 16 24 is_stmt 0 view .LVU7
+  56 0014 0021     		movs	r1, #0
+  16:Core/Src/main.c ****     uint32_t mode = 0, previous = 0;
+  57              		.loc 1 16 14 view .LVU8
+  58 0016 8E46     		mov	lr, r1
+  59 0018 27E0     		b	.L6
+  60              	.LVL3:
+  61              	.L4:
+  62              	.LBB2:
+  63              	.LBB3:
+  19:Core/Src/main.c ****     else if (method == 2) init_macros();
+  20:Core/Src/main.c ****     else init_cmsis();
+  21:Core/Src/main.c **** 
+  22:Core/Src/main.c ****     while (1) {
+  23:Core/Src/main.c ****         uint32_t a, b, pins = 0;
+  24:Core/Src/main.c ****         if (method == 1) {
+  25:Core/Src/main.c ****             a = *(volatile uint32_t *)0x40020010UL;
+  26:Core/Src/main.c ****             b = *(volatile uint32_t *)0x40020410UL;
+  27:Core/Src/main.c ****         } else if (method == 2) {
+  28:Core/Src/main.c ****             a = MY_AIN;
+  29:Core/Src/main.c ****             b = MY_BIN;
+  30:Core/Src/main.c ****         } else {
+  31:Core/Src/main.c ****             a = READ_REG(GPIOA->IDR);
+  32:Core/Src/main.c ****             b = READ_REG(GPIOB->IDR);
+  33:Core/Src/main.c ****         }
+  34:Core/Src/main.c **** 
+  35:Core/Src/main.c ****         // К1=D22/PB5, К2=D23/PB3, К3=D24/PA4, К4=D25/PB4.
+  36:Core/Src/main.c ****         uint32_t keys[] = {b & (1UL << 5), b & (1UL << 3), a & (1UL << 4)};
+  37:Core/Src/main.c ****         uint32_t pressed = b & (1UL << 4);
+  38:Core/Src/main.c ****         if (pressed && !previous) mode = (mode + 1) % 3;
+  39:Core/Src/main.c ****         previous = pressed;
+  40:Core/Src/main.c ****         for (uint32_t i = 0; i < 3; ++i)
+  64              		.loc 1 40 37 is_stmt 1 discriminator 2 view .LVU9
+  65 001a 0133     		adds	r3, r3, #1
+  66              	.LVL4:
+  67              	.L3:
+  68              		.loc 1 40 32 discriminator 1 view .LVU10
+  69 001c 022B     		cmp	r3, #2
+  70 001e 19D8     		bhi	.L8
+  41:Core/Src/main.c ****             if (keys[i]) pins |= led[(i + 3 - mode) % 3];
+  71              		.loc 1 41 13 view .LVU11
+  72              		.loc 1 41 21 is_stmt 0 view .LVU12
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccprk0P2.s 			page 3
+
+
+  73 0020 06AA     		add	r2, sp, #24
+  74 0022 02EB8302 		add	r2, r2, r3, lsl #2
+  75 0026 52F8182C 		ldr	r2, [r2, #-24]
+  76              		.loc 1 41 16 view .LVU13
+  77 002a 002A     		cmp	r2, #0
+  78 002c F5D0     		beq	.L4
+  79              		.loc 1 41 26 is_stmt 1 discriminator 1 view .LVU14
+  80              		.loc 1 41 45 is_stmt 0 discriminator 1 view .LVU15
+  81 002e A3EB0E02 		sub	r2, r3, lr
+  82 0032 0332     		adds	r2, r2, #3
+  83              		.loc 1 41 53 discriminator 1 view .LVU16
+  84 0034 1D49     		ldr	r1, .L9+4
+  85 0036 A1FB0241 		umull	r4, r1, r1, r2
+  86 003a 21F00104 		bic	r4, r1, #1
+  87 003e 04EB5101 		add	r1, r4, r1, lsr #1
+  88 0042 521A     		subs	r2, r2, r1
+  89              		.loc 1 41 37 discriminator 1 view .LVU17
+  90 0044 06A9     		add	r1, sp, #24
+  91 0046 01EB8202 		add	r2, r1, r2, lsl #2
+  92 004a 52F80C2C 		ldr	r2, [r2, #-12]
+  93              		.loc 1 41 31 discriminator 1 view .LVU18
+  94 004e 4CEA020C 		orr	ip, ip, r2
+  95              	.LVL5:
+  96              		.loc 1 41 31 discriminator 1 view .LVU19
+  97 0052 E2E7     		b	.L4
+  98              	.L8:
+  99              		.loc 1 41 31 discriminator 1 view .LVU20
+ 100              	.LBE3:
+  42:Core/Src/main.c **** 
+  43:Core/Src/main.c ****         if (method == 1)
+ 101              		.loc 1 43 9 is_stmt 1 view .LVU21
+  44:Core/Src/main.c ****             *(volatile uint32_t *)0x40020418UL = pins | ((~pins & 0x4081UL) << 16);
+ 102              		.loc 1 44 13 view .LVU22
+ 103              		.loc 1 44 59 is_stmt 0 view .LVU23
+ 104 0054 6FEA0C02 		mvn	r2, ip
+ 105              		.loc 1 44 77 view .LVU24
+ 106 0058 154B     		ldr	r3, .L9+8
+ 107              	.LVL6:
+ 108              		.loc 1 44 77 view .LVU25
+ 109 005a 03EA0243 		and	r3, r3, r2, lsl #16
+ 110              		.loc 1 44 55 view .LVU26
+ 111 005e 43EA0C03 		orr	r3, r3, ip
+ 112              		.loc 1 44 48 view .LVU27
+ 113 0062 144A     		ldr	r2, .L9+12
+ 114 0064 C2F81834 		str	r3, [r2, #1048]
+ 115              	.LBE2:
+  22:Core/Src/main.c ****         uint32_t a, b, pins = 0;
+ 116              		.loc 1 22 11 is_stmt 1 view .LVU28
+ 117              	.LBB6:
+  39:Core/Src/main.c ****         for (uint32_t i = 0; i < 3; ++i)
+ 118              		.loc 1 39 18 is_stmt 0 view .LVU29
+ 119 0068 0146     		mov	r1, r0
+ 120              	.LVL7:
+ 121              	.L6:
+  39:Core/Src/main.c ****         for (uint32_t i = 0; i < 3; ++i)
+ 122              		.loc 1 39 18 view .LVU30
+ 123              	.LBE6:
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccprk0P2.s 			page 4
+
+
+  22:Core/Src/main.c ****         uint32_t a, b, pins = 0;
+ 124              		.loc 1 22 5 is_stmt 1 view .LVU31
+ 125              	.LBB7:
+  23:Core/Src/main.c ****         if (method == 1) {
+ 126              		.loc 1 23 9 view .LVU32
+  24:Core/Src/main.c ****             a = *(volatile uint32_t *)0x40020010UL;
+ 127              		.loc 1 24 9 view .LVU33
+  25:Core/Src/main.c ****             b = *(volatile uint32_t *)0x40020410UL;
+ 128              		.loc 1 25 13 view .LVU34
+  25:Core/Src/main.c ****             b = *(volatile uint32_t *)0x40020410UL;
+ 129              		.loc 1 25 15 is_stmt 0 view .LVU35
+ 130 006a 124A     		ldr	r2, .L9+12
+ 131 006c 1369     		ldr	r3, [r2, #16]
+ 132              	.LVL8:
+  26:Core/Src/main.c ****         } else if (method == 2) {
+ 133              		.loc 1 26 13 is_stmt 1 view .LVU36
+  26:Core/Src/main.c ****         } else if (method == 2) {
+ 134              		.loc 1 26 15 is_stmt 0 view .LVU37
+ 135 006e D2F81004 		ldr	r0, [r2, #1040]
+ 136              	.LVL9:
+  36:Core/Src/main.c ****         uint32_t pressed = b & (1UL << 4);
+ 137              		.loc 1 36 9 is_stmt 1 view .LVU38
+  36:Core/Src/main.c ****         uint32_t pressed = b & (1UL << 4);
+ 138              		.loc 1 36 30 is_stmt 0 view .LVU39
+ 139 0072 00F02002 		and	r2, r0, #32
+  36:Core/Src/main.c ****         uint32_t pressed = b & (1UL << 4);
+ 140              		.loc 1 36 18 view .LVU40
+ 141 0076 0092     		str	r2, [sp]
+  36:Core/Src/main.c ****         uint32_t pressed = b & (1UL << 4);
+ 142              		.loc 1 36 46 view .LVU41
+ 143 0078 00F00802 		and	r2, r0, #8
+  36:Core/Src/main.c ****         uint32_t pressed = b & (1UL << 4);
+ 144              		.loc 1 36 18 view .LVU42
+ 145 007c 0192     		str	r2, [sp, #4]
+  36:Core/Src/main.c ****         uint32_t pressed = b & (1UL << 4);
+ 146              		.loc 1 36 62 view .LVU43
+ 147 007e 03F01003 		and	r3, r3, #16
+ 148              	.LVL10:
+  36:Core/Src/main.c ****         uint32_t pressed = b & (1UL << 4);
+ 149              		.loc 1 36 18 view .LVU44
+ 150 0082 0293     		str	r3, [sp, #8]
+  37:Core/Src/main.c ****         if (pressed && !previous) mode = (mode + 1) % 3;
+ 151              		.loc 1 37 9 is_stmt 1 view .LVU45
+ 152              	.LVL11:
+  38:Core/Src/main.c ****         previous = pressed;
+ 153              		.loc 1 38 9 view .LVU46
+  38:Core/Src/main.c ****         previous = pressed;
+ 154              		.loc 1 38 12 is_stmt 0 view .LVU47
+ 155 0084 10F01000 		ands	r0, r0, #16
+ 156              	.LVL12:
+  38:Core/Src/main.c ****         previous = pressed;
+ 157              		.loc 1 38 12 view .LVU48
+ 158 0088 0BD0     		beq	.L2
+  38:Core/Src/main.c ****         previous = pressed;
+ 159              		.loc 1 38 21 discriminator 1 view .LVU49
+ 160 008a 51B9     		cbnz	r1, .L2
+  38:Core/Src/main.c ****         previous = pressed;
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccprk0P2.s 			page 5
+
+
+ 161              		.loc 1 38 35 is_stmt 1 discriminator 2 view .LVU50
+  38:Core/Src/main.c ****         previous = pressed;
+ 162              		.loc 1 38 48 is_stmt 0 discriminator 2 view .LVU51
+ 163 008c 0EF1010E 		add	lr, lr, #1
+ 164              	.LVL13:
+  38:Core/Src/main.c ****         previous = pressed;
+ 165              		.loc 1 38 40 discriminator 2 view .LVU52
+ 166 0090 064B     		ldr	r3, .L9+4
+ 167 0092 A3FB0E23 		umull	r2, r3, r3, lr
+ 168 0096 23F00102 		bic	r2, r3, #1
+ 169 009a 02EB5303 		add	r3, r2, r3, lsr #1
+ 170 009e AEEB030E 		sub	lr, lr, r3
+ 171              	.LVL14:
+ 172              	.L2:
+  39:Core/Src/main.c ****         for (uint32_t i = 0; i < 3; ++i)
+ 173              		.loc 1 39 9 is_stmt 1 view .LVU53
+  40:Core/Src/main.c ****             if (keys[i]) pins |= led[(i + 3 - mode) % 3];
+ 174              		.loc 1 40 9 view .LVU54
+ 175              	.LBB4:
+  40:Core/Src/main.c ****             if (keys[i]) pins |= led[(i + 3 - mode) % 3];
+ 176              		.loc 1 40 14 view .LVU55
+  40:Core/Src/main.c ****             if (keys[i]) pins |= led[(i + 3 - mode) % 3];
+ 177              		.loc 1 40 23 is_stmt 0 view .LVU56
+ 178 00a2 0023     		movs	r3, #0
+ 179              	.LBE4:
+  23:Core/Src/main.c ****         if (method == 1) {
+ 180              		.loc 1 23 24 view .LVU57
+ 181 00a4 9C46     		mov	ip, r3
+ 182              	.LBB5:
+  40:Core/Src/main.c ****             if (keys[i]) pins |= led[(i + 3 - mode) % 3];
+ 183              		.loc 1 40 9 view .LVU58
+ 184 00a6 B9E7     		b	.L3
+ 185              	.L10:
+ 186              		.align	2
+ 187              	.L9:
+ 188 00a8 00000000 		.word	.LANCHOR0
+ 189 00ac ABAAAAAA 		.word	-1431655765
+ 190 00b0 00008140 		.word	1082195968
+ 191 00b4 00000240 		.word	1073872896
+ 192              	.LBE5:
+ 193              	.LBE7:
+ 194              		.cfi_endproc
+ 195              	.LFE130:
+ 197              		.section	.rodata
+ 198              		.align	2
+ 199              		.set	.LANCHOR0,. + 0
+ 200              	.LC0:
+ 201 0000 01000000 		.word	1
+ 202 0004 80000000 		.word	128
+ 203 0008 00400000 		.word	16384
+ 204              		.text
+ 205              	.Letext0:
+ 206              		.file 2 "C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/machine/_default_ty
+ 207              		.file 3 "C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/sys/_stdint.h"
+ 208              		.file 4 "CMSIS/Devices/STM32F4xx/Inc/STM32F429xx/stm32f429xx.h"
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccprk0P2.s 			page 6
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 main.c
-C:\Users\user\AppData\Local\Temp\ccn2iAxp.s:21     .text.main:00000000 $t
-C:\Users\user\AppData\Local\Temp\ccn2iAxp.s:27     .text.main:00000000 main
+C:\Users\user\AppData\Local\Temp\ccprk0P2.s:21     .text.main:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccprk0P2.s:27     .text.main:00000000 main
+C:\Users\user\AppData\Local\Temp\ccprk0P2.s:188    .text.main:000000a8 $d
+C:\Users\user\AppData\Local\Temp\ccprk0P2.s:198    .rodata:00000000 $d
 
-NO UNDEFINED SYMBOLS
+UNDEFINED SYMBOLS
+init_mem

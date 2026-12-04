@@ -1,0 +1,324 @@
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccv0WfEb.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"init.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Core/Src/init.c"
+  20              		.section	.text.init_mem,"ax",%progbits
+  21              		.align	1
+  22              		.global	init_mem
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	init_mem:
+  28              	.LFB130:
+   1:Core/Src/init.c **** #include "stm32f4xx.h"
+   2:Core/Src/init.c **** 
+   3:Core/Src/init.c **** #define REG32(A) (*(volatile uint32_t *)(A))
+   4:Core/Src/init.c **** #define MY_RCC   REG32(0x40023830UL)
+   5:Core/Src/init.c **** #define MY_AMODE REG32(0x40020000UL)
+   6:Core/Src/init.c **** #define MY_APULL REG32(0x4002000CUL)
+   7:Core/Src/init.c **** #define MY_BMODE REG32(0x40020400UL)
+   8:Core/Src/init.c **** #define MY_BTYPE REG32(0x40020404UL)
+   9:Core/Src/init.c **** #define MY_BPULL REG32(0x4002040CUL)
+  10:Core/Src/init.c **** #define MY_BSRR  REG32(0x40020418UL)
+  11:Core/Src/init.c **** #define MY_SET(R, M) ((R) |= (M)) 
+  12:Core/Src/init.c **** #define MY_CLEAR(R, M) ((R) &= ~(M))
+  13:Core/Src/init.c **** #define MY_MODIFY(R, M, V) ((R) = ((R) & ~(M)) | (V))
+  14:Core/Src/init.c **** 
+  15:Core/Src/init.c **** // 1. Прямой доступ: без использования CMSIS и макросов рег
+  16:Core/Src/init.c **** void init_mem(void)
+  17:Core/Src/init.c **** {
+  29              		.loc 1 17 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+  18:Core/Src/init.c ****     volatile uint32_t *a = (volatile uint32_t *)0x40020000UL;
+  34              		.loc 1 18 5 view .LVU1
+  35              	.LVL0:
+  19:Core/Src/init.c ****     volatile uint32_t *b = (volatile uint32_t *)0x40020400UL;
+  36              		.loc 1 19 5 view .LVU2
+  20:Core/Src/init.c ****     *(volatile uint32_t *)0x40023830UL |= 3UL;
+  37              		.loc 1 20 5 view .LVU3
+  38 0000 174B     		ldr	r3, .L2
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccv0WfEb.s 			page 2
+
+
+  39 0002 D3F83028 		ldr	r2, [r3, #2096]
+  40              		.loc 1 20 40 is_stmt 0 view .LVU4
+  41 0006 42F00302 		orr	r2, r2, #3
+  42 000a C3F83028 		str	r2, [r3, #2096]
+  21:Core/Src/init.c ****     (void)*(volatile uint32_t *)0x40023830UL;
+  43              		.loc 1 21 5 is_stmt 1 view .LVU5
+  44 000e D3F83038 		ldr	r3, [r3, #2096]
+  22:Core/Src/init.c ****     b[6] = 0x40810000UL;
+  45              		.loc 1 22 5 view .LVU6
+  46              		.loc 1 22 10 is_stmt 0 view .LVU7
+  47 0012 144B     		ldr	r3, .L2+4
+  48 0014 144A     		ldr	r2, .L2+8
+  49 0016 C3F81824 		str	r2, [r3, #1048]
+  23:Core/Src/init.c ****     b[0] = (b[0] & ~0x3000CFC3UL) | 0x10004001UL;
+  50              		.loc 1 23 5 is_stmt 1 view .LVU8
+  51              		.loc 1 23 14 is_stmt 0 view .LVU9
+  52 001a D3F80014 		ldr	r1, [r3, #1024]
+  53              		.loc 1 23 18 view .LVU10
+  54 001e 1348     		ldr	r0, .L2+12
+  55 0020 0140     		ands	r1, r1, r0
+  56              		.loc 1 23 35 view .LVU11
+  57 0022 134A     		ldr	r2, .L2+16
+  58 0024 0A43     		orrs	r2, r2, r1
+  59              		.loc 1 23 10 view .LVU12
+  60 0026 C3F80024 		str	r2, [r3, #1024]
+  24:Core/Src/init.c ****     b[1] &= ~0x4081UL;
+  61              		.loc 1 24 5 is_stmt 1 view .LVU13
+  62              		.loc 1 24 6 is_stmt 0 view .LVU14
+  63 002a D3F80424 		ldr	r2, [r3, #1028]
+  64              		.loc 1 24 10 view .LVU15
+  65 002e 22F48142 		bic	r2, r2, #16512
+  66 0032 22F00102 		bic	r2, r2, #1
+  67 0036 C3F80424 		str	r2, [r3, #1028]
+  25:Core/Src/init.c ****     b[3] = (b[3] & ~0x3000CFC3UL) | 0xA80UL;
+  68              		.loc 1 25 5 is_stmt 1 view .LVU16
+  69              		.loc 1 25 14 is_stmt 0 view .LVU17
+  70 003a D3F80C24 		ldr	r2, [r3, #1036]
+  71              		.loc 1 25 18 view .LVU18
+  72 003e 0240     		ands	r2, r2, r0
+  73              		.loc 1 25 35 view .LVU19
+  74 0040 42F42862 		orr	r2, r2, #2688
+  75              		.loc 1 25 10 view .LVU20
+  76 0044 C3F80C24 		str	r2, [r3, #1036]
+  26:Core/Src/init.c ****     a[0] &= ~(3UL << 8);
+  77              		.loc 1 26 5 is_stmt 1 view .LVU21
+  78              		.loc 1 26 6 is_stmt 0 view .LVU22
+  79 0048 1A68     		ldr	r2, [r3]
+  80              		.loc 1 26 10 view .LVU23
+  81 004a 22F44072 		bic	r2, r2, #768
+  82 004e 1A60     		str	r2, [r3]
+  27:Core/Src/init.c ****     a[3] = (a[3] & ~(3UL << 8)) | (2UL << 8);
+  83              		.loc 1 27 5 is_stmt 1 view .LVU24
+  84              		.loc 1 27 14 is_stmt 0 view .LVU25
+  85 0050 DA68     		ldr	r2, [r3, #12]
+  86              		.loc 1 27 18 view .LVU26
+  87 0052 22F44072 		bic	r2, r2, #768
+  88              		.loc 1 27 33 view .LVU27
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccv0WfEb.s 			page 3
+
+
+  89 0056 42F40072 		orr	r2, r2, #512
+  90              		.loc 1 27 10 view .LVU28
+  91 005a DA60     		str	r2, [r3, #12]
+  28:Core/Src/init.c **** }
+  92              		.loc 1 28 1 view .LVU29
+  93 005c 7047     		bx	lr
+  94              	.L3:
+  95 005e 00BF     		.align	2
+  96              	.L2:
+  97 0060 00300240 		.word	1073885184
+  98 0064 00000240 		.word	1073872896
+  99 0068 00008140 		.word	1082195968
+ 100 006c 3C30FFCF 		.word	-805359556
+ 101 0070 01400010 		.word	268451841
+ 102              		.cfi_endproc
+ 103              	.LFE130:
+ 105              		.section	.text.init_macros,"ax",%progbits
+ 106              		.align	1
+ 107              		.global	init_macros
+ 108              		.syntax unified
+ 109              		.thumb
+ 110              		.thumb_func
+ 112              	init_macros:
+ 113              	.LFB131:
+  29:Core/Src/init.c **** 
+  30:Core/Src/init.c **** // 2. Собственные макросы.
+  31:Core/Src/init.c **** void init_macros(void)
+  32:Core/Src/init.c **** {
+ 114              		.loc 1 32 1 is_stmt 1 view -0
+ 115              		.cfi_startproc
+ 116              		@ args = 0, pretend = 0, frame = 0
+ 117              		@ frame_needed = 0, uses_anonymous_args = 0
+ 118              		@ link register save eliminated.
+  33:Core/Src/init.c ****     MY_SET(MY_RCC, 3UL);
+ 119              		.loc 1 33 5 view .LVU31
+ 120 0000 174B     		ldr	r3, .L5
+ 121 0002 D3F83028 		ldr	r2, [r3, #2096]
+ 122 0006 42F00302 		orr	r2, r2, #3
+ 123 000a C3F83028 		str	r2, [r3, #2096]
+  34:Core/Src/init.c ****     (void)MY_RCC;
+ 124              		.loc 1 34 5 view .LVU32
+ 125 000e D3F83038 		ldr	r3, [r3, #2096]
+  35:Core/Src/init.c ****     MY_BSRR = 0x40810000UL;
+ 126              		.loc 1 35 5 view .LVU33
+ 127              		.loc 1 35 13 is_stmt 0 view .LVU34
+ 128 0012 144B     		ldr	r3, .L5+4
+ 129 0014 144A     		ldr	r2, .L5+8
+ 130 0016 C3F81824 		str	r2, [r3, #1048]
+  36:Core/Src/init.c ****     MY_MODIFY(MY_BMODE, 0x3000CFC3UL, 0x10004001UL);
+ 131              		.loc 1 36 5 is_stmt 1 view .LVU35
+ 132 001a D3F80014 		ldr	r1, [r3, #1024]
+ 133 001e 1348     		ldr	r0, .L5+12
+ 134 0020 0140     		ands	r1, r1, r0
+ 135 0022 134A     		ldr	r2, .L5+16
+ 136 0024 0A43     		orrs	r2, r2, r1
+ 137 0026 C3F80024 		str	r2, [r3, #1024]
+  37:Core/Src/init.c ****     MY_CLEAR(MY_BTYPE, 0x4081UL);
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccv0WfEb.s 			page 4
+
+
+ 138              		.loc 1 37 5 view .LVU36
+ 139 002a D3F80424 		ldr	r2, [r3, #1028]
+ 140 002e 22F48142 		bic	r2, r2, #16512
+ 141 0032 22F00102 		bic	r2, r2, #1
+ 142 0036 C3F80424 		str	r2, [r3, #1028]
+  38:Core/Src/init.c ****     MY_MODIFY(MY_BPULL, 0x3000CFC3UL, 0xA80UL);
+ 143              		.loc 1 38 5 view .LVU37
+ 144 003a D3F80C24 		ldr	r2, [r3, #1036]
+ 145 003e 0240     		ands	r2, r2, r0
+ 146 0040 42F42862 		orr	r2, r2, #2688
+ 147 0044 C3F80C24 		str	r2, [r3, #1036]
+  39:Core/Src/init.c ****     MY_CLEAR(MY_AMODE, 3UL << 8);
+ 148              		.loc 1 39 5 view .LVU38
+ 149 0048 1A68     		ldr	r2, [r3]
+ 150 004a 22F44072 		bic	r2, r2, #768
+ 151 004e 1A60     		str	r2, [r3]
+  40:Core/Src/init.c ****     MY_MODIFY(MY_APULL, 3UL << 8, 2UL << 8);
+ 152              		.loc 1 40 5 view .LVU39
+ 153 0050 DA68     		ldr	r2, [r3, #12]
+ 154 0052 22F44072 		bic	r2, r2, #768
+ 155 0056 42F40072 		orr	r2, r2, #512
+ 156 005a DA60     		str	r2, [r3, #12]
+  41:Core/Src/init.c **** }
+ 157              		.loc 1 41 1 is_stmt 0 view .LVU40
+ 158 005c 7047     		bx	lr
+ 159              	.L6:
+ 160 005e 00BF     		.align	2
+ 161              	.L5:
+ 162 0060 00300240 		.word	1073885184
+ 163 0064 00000240 		.word	1073872896
+ 164 0068 00008140 		.word	1082195968
+ 165 006c 3C30FFCF 		.word	-805359556
+ 166 0070 01400010 		.word	268451841
+ 167              		.cfi_endproc
+ 168              	.LFE131:
+ 170              		.section	.text.init_cmsis,"ax",%progbits
+ 171              		.align	1
+ 172              		.global	init_cmsis
+ 173              		.syntax unified
+ 174              		.thumb
+ 175              		.thumb_func
+ 177              	init_cmsis:
+ 178              	.LFB132:
+  42:Core/Src/init.c **** 
+  43:Core/Src/init.c **** // 3. CMSIS.
+  44:Core/Src/init.c **** void init_cmsis(void)
+  45:Core/Src/init.c **** {
+ 179              		.loc 1 45 1 is_stmt 1 view -0
+ 180              		.cfi_startproc
+ 181              		@ args = 0, pretend = 0, frame = 0
+ 182              		@ frame_needed = 0, uses_anonymous_args = 0
+ 183              		@ link register save eliminated.
+  46:Core/Src/init.c ****     RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN | RCC_AHB1ENR_GPIOBEN;
+ 184              		.loc 1 46 5 view .LVU42
+ 185              		.loc 1 46 8 is_stmt 0 view .LVU43
+ 186 0000 124B     		ldr	r3, .L8
+ 187 0002 1A6B     		ldr	r2, [r3, #48]
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccv0WfEb.s 			page 5
+
+
+ 188              		.loc 1 46 18 view .LVU44
+ 189 0004 42F00302 		orr	r2, r2, #3
+ 190 0008 1A63     		str	r2, [r3, #48]
+  47:Core/Src/init.c ****     (void)READ_REG(RCC->AHB1ENR);
+ 191              		.loc 1 47 5 is_stmt 1 view .LVU45
+ 192 000a 1B6B     		ldr	r3, [r3, #48]
+  48:Core/Src/init.c ****     WRITE_REG(GPIOB->BSRR, 0x40810000UL);
+ 193              		.loc 1 48 5 view .LVU46
+ 194 000c 104B     		ldr	r3, .L8+4
+ 195 000e 114A     		ldr	r2, .L8+8
+ 196 0010 9A61     		str	r2, [r3, #24]
+  49:Core/Src/init.c ****     MODIFY_REG(GPIOB->MODER, 0x3000CFC3UL, 0x10004001UL);
+ 197              		.loc 1 49 5 view .LVU47
+ 198 0012 1968     		ldr	r1, [r3]
+ 199 0014 1048     		ldr	r0, .L8+12
+ 200 0016 0140     		ands	r1, r1, r0
+ 201 0018 104A     		ldr	r2, .L8+16
+ 202 001a 0A43     		orrs	r2, r2, r1
+ 203 001c 1A60     		str	r2, [r3]
+  50:Core/Src/init.c ****     CLEAR_BIT(GPIOB->OTYPER, 0x4081UL);
+ 204              		.loc 1 50 5 view .LVU48
+ 205 001e 5A68     		ldr	r2, [r3, #4]
+ 206 0020 22F48142 		bic	r2, r2, #16512
+ 207 0024 22F00102 		bic	r2, r2, #1
+ 208 0028 5A60     		str	r2, [r3, #4]
+  51:Core/Src/init.c ****     MODIFY_REG(GPIOB->PUPDR, 0x3000CFC3UL, 0xA80UL);
+ 209              		.loc 1 51 5 view .LVU49
+ 210 002a DA68     		ldr	r2, [r3, #12]
+ 211 002c 0240     		ands	r2, r2, r0
+ 212 002e 42F42862 		orr	r2, r2, #2688
+ 213 0032 DA60     		str	r2, [r3, #12]
+  52:Core/Src/init.c ****     CLEAR_BIT(GPIOA->MODER, 3UL << 8);
+ 214              		.loc 1 52 5 view .LVU50
+ 215 0034 0A4A     		ldr	r2, .L8+20
+ 216 0036 1368     		ldr	r3, [r2]
+ 217 0038 23F44073 		bic	r3, r3, #768
+ 218 003c 1360     		str	r3, [r2]
+  53:Core/Src/init.c ****     MODIFY_REG(GPIOA->PUPDR, 3UL << 8, 2UL << 8);
+ 219              		.loc 1 53 5 view .LVU51
+ 220 003e D368     		ldr	r3, [r2, #12]
+ 221 0040 23F44073 		bic	r3, r3, #768
+ 222 0044 43F40073 		orr	r3, r3, #512
+ 223 0048 D360     		str	r3, [r2, #12]
+  54:Core/Src/init.c **** }
+ 224              		.loc 1 54 1 is_stmt 0 view .LVU52
+ 225 004a 7047     		bx	lr
+ 226              	.L9:
+ 227              		.align	2
+ 228              	.L8:
+ 229 004c 00380240 		.word	1073887232
+ 230 0050 00040240 		.word	1073873920
+ 231 0054 00008140 		.word	1082195968
+ 232 0058 3C30FFCF 		.word	-805359556
+ 233 005c 01400010 		.word	268451841
+ 234 0060 00000240 		.word	1073872896
+ 235              		.cfi_endproc
+ 236              	.LFE132:
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccv0WfEb.s 			page 6
+
+
+ 238              		.text
+ 239              	.Letext0:
+ 240              		.file 2 "C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/machine/_default_ty
+ 241              		.file 3 "C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/sys/_stdint.h"
+ 242              		.file 4 "CMSIS/Devices/STM32F4xx/Inc/STM32F429xx/stm32f429xx.h"
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccv0WfEb.s 			page 7
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 init.c
+C:\Users\user\AppData\Local\Temp\ccv0WfEb.s:21     .text.init_mem:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccv0WfEb.s:27     .text.init_mem:00000000 init_mem
+C:\Users\user\AppData\Local\Temp\ccv0WfEb.s:97     .text.init_mem:00000060 $d
+C:\Users\user\AppData\Local\Temp\ccv0WfEb.s:106    .text.init_macros:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccv0WfEb.s:112    .text.init_macros:00000000 init_macros
+C:\Users\user\AppData\Local\Temp\ccv0WfEb.s:162    .text.init_macros:00000060 $d
+C:\Users\user\AppData\Local\Temp\ccv0WfEb.s:171    .text.init_cmsis:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccv0WfEb.s:177    .text.init_cmsis:00000000 init_cmsis
+C:\Users\user\AppData\Local\Temp\ccv0WfEb.s:229    .text.init_cmsis:0000004c $d
+
+NO UNDEFINED SYMBOLS

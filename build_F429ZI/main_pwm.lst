@@ -1,0 +1,394 @@
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccrRGYoN.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"main_pwm.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Core/Src/main_pwm.c"
+  20              		.section	.text.delay,"ax",%progbits
+  21              		.align	1
+  22              		.global	delay
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	delay:
+  28              	.LVL0:
+  29              	.LFB130:
+   1:Core/Src/main_pwm.c **** #include "stm32f4xx.h"
+   2:Core/Src/main_pwm.c **** 
+   3:Core/Src/main_pwm.c **** void pwm_gpio_init(void);
+   4:Core/Src/main_pwm.c **** 
+   5:Core/Src/main_pwm.c **** void delay(volatile uint32_t time)
+   6:Core/Src/main_pwm.c **** {
+  30              		.loc 1 6 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 8
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		@ link register save eliminated.
+  35              		.loc 1 6 1 is_stmt 0 view .LVU1
+  36 0000 82B0     		sub	sp, sp, #8
+  37              	.LCFI0:
+  38              		.cfi_def_cfa_offset 8
+  39 0002 0190     		str	r0, [sp, #4]
+   7:Core/Src/main_pwm.c ****     while (time--) {
+  40              		.loc 1 7 5 is_stmt 1 view .LVU2
+  41              		.loc 1 7 11 is_stmt 0 view .LVU3
+  42 0004 00E0     		b	.L2
+  43              	.L3:
+   8:Core/Src/main_pwm.c ****         __NOP();
+  44              		.loc 1 8 9 is_stmt 1 view .LVU4
+  45              		.syntax unified
+  46              	@ 8 "Core/Src/main_pwm.c" 1
+  47 0006 00BF     		nop
+  48              	@ 0 "" 2
+  49              		.thumb
+  50              		.syntax unified
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccrRGYoN.s 			page 2
+
+
+  51              	.L2:
+   7:Core/Src/main_pwm.c ****     while (time--) {
+  52              		.loc 1 7 12 view .LVU5
+   7:Core/Src/main_pwm.c ****     while (time--) {
+  53              		.loc 1 7 16 is_stmt 0 view .LVU6
+  54 0008 019B     		ldr	r3, [sp, #4]
+  55 000a 5A1E     		subs	r2, r3, #1
+  56 000c 0192     		str	r2, [sp, #4]
+   7:Core/Src/main_pwm.c ****     while (time--) {
+  57              		.loc 1 7 12 view .LVU7
+  58 000e 002B     		cmp	r3, #0
+  59 0010 F9D1     		bne	.L3
+   9:Core/Src/main_pwm.c ****     }
+  10:Core/Src/main_pwm.c **** }
+  60              		.loc 1 10 1 view .LVU8
+  61 0012 02B0     		add	sp, sp, #8
+  62              	.LCFI1:
+  63              		.cfi_def_cfa_offset 0
+  64              		@ sp needed
+  65 0014 7047     		bx	lr
+  66              		.cfi_endproc
+  67              	.LFE130:
+  69              		.section	.text.main,"ax",%progbits
+  70              		.align	1
+  71              		.global	main
+  72              		.syntax unified
+  73              		.thumb
+  74              		.thumb_func
+  76              	main:
+  77              	.LFB131:
+  11:Core/Src/main_pwm.c **** 
+  12:Core/Src/main_pwm.c **** int main(void)
+  13:Core/Src/main_pwm.c **** {
+  78              		.loc 1 13 1 is_stmt 1 view -0
+  79              		.cfi_startproc
+  80              		@ args = 0, pretend = 0, frame = 24
+  81              		@ frame_needed = 0, uses_anonymous_args = 0
+  82 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+  83              	.LCFI2:
+  84              		.cfi_def_cfa_offset 24
+  85              		.cfi_offset 4, -24
+  86              		.cfi_offset 5, -20
+  87              		.cfi_offset 6, -16
+  88              		.cfi_offset 7, -12
+  89              		.cfi_offset 8, -8
+  90              		.cfi_offset 14, -4
+  91 0004 86B0     		sub	sp, sp, #24
+  92              	.LCFI3:
+  93              		.cfi_def_cfa_offset 48
+  14:Core/Src/main_pwm.c ****     // Пять уровней: чем меньше период, тем выше частота.
+  15:Core/Src/main_pwm.c ****     // Значения — число итераций delay(), а не микросекунды.
+  16:Core/Src/main_pwm.c ****     const uint32_t periods[] = {800000, 400000, 200000, 100000, 50000};
+  94              		.loc 1 16 5 view .LVU10
+  95              		.loc 1 16 20 is_stmt 0 view .LVU11
+  96 0006 01AC     		add	r4, sp, #4
+  97 0008 2C4D     		ldr	r5, .L16
+  98 000a 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccrRGYoN.s 			page 3
+
+
+  99 000c 0FC4     		stmia	r4!, {r0, r1, r2, r3}
+ 100 000e 2B68     		ldr	r3, [r5]
+ 101 0010 2360     		str	r3, [r4]
+  17:Core/Src/main_pwm.c ****     uint32_t count = 0, speed = 0, previous = 0;
+ 102              		.loc 1 17 5 is_stmt 1 view .LVU12
+ 103              	.LVL1:
+  18:Core/Src/main_pwm.c ****     pwm_gpio_init();
+ 104              		.loc 1 18 5 view .LVU13
+ 105 0012 FFF7FEFF 		bl	pwm_gpio_init
+ 106              	.LVL2:
+  17:Core/Src/main_pwm.c ****     uint32_t count = 0, speed = 0, previous = 0;
+ 107              		.loc 1 17 36 is_stmt 0 view .LVU14
+ 108 0016 0021     		movs	r1, #0
+  17:Core/Src/main_pwm.c ****     uint32_t count = 0, speed = 0, previous = 0;
+ 109              		.loc 1 17 25 view .LVU15
+ 110 0018 0E46     		mov	r6, r1
+  17:Core/Src/main_pwm.c ****     uint32_t count = 0, speed = 0, previous = 0;
+ 111              		.loc 1 17 14 view .LVU16
+ 112 001a 0D46     		mov	r5, r1
+ 113 001c 1FE0     		b	.L6
+ 114              	.LVL3:
+ 115              	.L7:
+ 116              	.LBB2:
+  19:Core/Src/main_pwm.c **** 
+  20:Core/Src/main_pwm.c ****     while (1) {
+  21:Core/Src/main_pwm.c ****         uint32_t a = READ_REG(GPIOA->IDR), b = READ_REG(GPIOB->IDR);
+  22:Core/Src/main_pwm.c ****         uint32_t keys = ((b >> 5) & 1UL) | ((b >> 2) & 2UL) |
+  23:Core/Src/main_pwm.c ****                         ((a >> 2) & 4UL) | ((b >> 1) & 8UL);
+  24:Core/Src/main_pwm.c ****         uint32_t pressed = keys & ~previous;
+  25:Core/Src/main_pwm.c ****         previous = keys;
+  26:Core/Src/main_pwm.c **** 
+  27:Core/Src/main_pwm.c ****         if ((pressed & 1UL) && count < 6) ++count; // К1: добавить LED.
+  28:Core/Src/main_pwm.c ****         if ((pressed & 2UL) && count > 0) --count; // К2: убрать LED.
+ 117              		.loc 1 28 9 is_stmt 1 view .LVU17
+ 118              		.loc 1 28 12 is_stmt 0 view .LVU18
+ 119 001e 13F0020F 		tst	r3, #2
+ 120 0022 01D0     		beq	.L8
+ 121              		.loc 1 28 29 discriminator 1 view .LVU19
+ 122 0024 05B1     		cbz	r5, .L8
+ 123              		.loc 1 28 43 is_stmt 1 discriminator 2 view .LVU20
+ 124 0026 013D     		subs	r5, r5, #1
+ 125              	.LVL4:
+ 126              	.L8:
+  29:Core/Src/main_pwm.c ****         if ((pressed & 4UL) && speed < 4) ++speed; // К3: чаще.
+ 127              		.loc 1 29 9 view .LVU21
+ 128              		.loc 1 29 12 is_stmt 0 view .LVU22
+ 129 0028 13F0040F 		tst	r3, #4
+ 130 002c 02D0     		beq	.L9
+ 131              		.loc 1 29 29 discriminator 1 view .LVU23
+ 132 002e 032E     		cmp	r6, #3
+ 133 0030 00D8     		bhi	.L9
+ 134              		.loc 1 29 43 is_stmt 1 discriminator 2 view .LVU24
+ 135 0032 0136     		adds	r6, r6, #1
+ 136              	.LVL5:
+ 137              	.L9:
+  30:Core/Src/main_pwm.c ****         if ((pressed & 8UL) && speed > 0) --speed; // К4: реже.
+ 138              		.loc 1 30 9 view .LVU25
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccrRGYoN.s 			page 4
+
+
+ 139              		.loc 1 30 12 is_stmt 0 view .LVU26
+ 140 0034 13F0080F 		tst	r3, #8
+ 141 0038 01D0     		beq	.L10
+ 142              		.loc 1 30 29 discriminator 1 view .LVU27
+ 143 003a 06B1     		cbz	r6, .L10
+ 144              		.loc 1 30 43 is_stmt 1 discriminator 2 view .LVU28
+ 145 003c 013E     		subs	r6, r6, #1
+ 146              	.LVL6:
+ 147              	.L10:
+  31:Core/Src/main_pwm.c **** 
+  32:Core/Src/main_pwm.c ****         uint32_t T = periods[speed];
+ 148              		.loc 1 32 9 view .LVU29
+ 149              		.loc 1 32 18 is_stmt 0 view .LVU30
+ 150 003e 06AB     		add	r3, sp, #24
+ 151              	.LVL7:
+ 152              		.loc 1 32 18 view .LVU31
+ 153 0040 03EB8603 		add	r3, r3, r6, lsl #2
+ 154 0044 53F8147C 		ldr	r7, [r3, #-20]
+ 155              	.LVL8:
+  33:Core/Src/main_pwm.c ****         uint32_t bright = T / 2; // Половину периода включены, полови�
+ 156              		.loc 1 33 9 is_stmt 1 view .LVU32
+ 157              		.loc 1 33 18 is_stmt 0 view .LVU33
+ 158 0048 4FEA5708 		lsr	r8, r7, #1
+ 159              	.LVL9:
+  34:Core/Src/main_pwm.c ****         uint32_t mask = ((1UL << count) - 1UL) << 6; // Первые count LED.
+ 160              		.loc 1 34 9 is_stmt 1 view .LVU34
+ 161              		.loc 1 34 31 is_stmt 0 view .LVU35
+ 162 004c 0123     		movs	r3, #1
+ 163 004e AB40     		lsls	r3, r3, r5
+ 164              		.loc 1 34 41 view .LVU36
+ 165 0050 013B     		subs	r3, r3, #1
+ 166              		.loc 1 34 18 view .LVU37
+ 167 0052 9B01     		lsls	r3, r3, #6
+ 168              	.LVL10:
+  35:Core/Src/main_pwm.c **** 
+  36:Core/Src/main_pwm.c ****         if (bright > 0) {
+ 169              		.loc 1 36 9 is_stmt 1 view .LVU38
+ 170              		.loc 1 36 12 is_stmt 0 view .LVU39
+ 171 0054 012F     		cmp	r7, #1
+ 172 0056 1ED8     		bhi	.L14
+ 173              	.LVL11:
+ 174              	.L11:
+  37:Core/Src/main_pwm.c ****             SET_BIT(GPIOC->BSRR, mask);
+  38:Core/Src/main_pwm.c ****             delay(bright);
+  39:Core/Src/main_pwm.c ****         }
+  40:Core/Src/main_pwm.c ****         if (bright < T) {
+ 175              		.loc 1 40 9 is_stmt 1 view .LVU40
+ 176              		.loc 1 40 12 is_stmt 0 view .LVU41
+ 177 0058 4745     		cmp	r7, r8
+ 178 005a 24D8     		bhi	.L15
+ 179              	.L12:
+ 180              	.LBE2:
+  13:Core/Src/main_pwm.c ****     // Пять уровней: чем меньше период, тем выше частота.
+ 181              		.loc 1 13 1 view .LVU42
+ 182 005c 2146     		mov	r1, r4
+ 183              	.LVL12:
+ 184              	.L6:
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccrRGYoN.s 			page 5
+
+
+  20:Core/Src/main_pwm.c ****         uint32_t a = READ_REG(GPIOA->IDR), b = READ_REG(GPIOB->IDR);
+ 185              		.loc 1 20 5 is_stmt 1 view .LVU43
+ 186              	.LBB3:
+  21:Core/Src/main_pwm.c ****         uint32_t keys = ((b >> 5) & 1UL) | ((b >> 2) & 2UL) |
+ 187              		.loc 1 21 9 view .LVU44
+  21:Core/Src/main_pwm.c ****         uint32_t keys = ((b >> 5) & 1UL) | ((b >> 2) & 2UL) |
+ 188              		.loc 1 21 18 is_stmt 0 view .LVU45
+ 189 005e 184B     		ldr	r3, .L16+4
+ 190 0060 1A69     		ldr	r2, [r3, #16]
+ 191              	.LVL13:
+  21:Core/Src/main_pwm.c ****         uint32_t keys = ((b >> 5) & 1UL) | ((b >> 2) & 2UL) |
+ 192              		.loc 1 21 44 view .LVU46
+ 193 0062 03F58063 		add	r3, r3, #1024
+ 194 0066 1B69     		ldr	r3, [r3, #16]
+ 195              	.LVL14:
+  22:Core/Src/main_pwm.c ****                         ((a >> 2) & 4UL) | ((b >> 1) & 8UL);
+ 196              		.loc 1 22 9 is_stmt 1 view .LVU47
+  22:Core/Src/main_pwm.c ****                         ((a >> 2) & 4UL) | ((b >> 1) & 8UL);
+ 197              		.loc 1 22 35 is_stmt 0 view .LVU48
+ 198 0068 C3F34014 		ubfx	r4, r3, #5, #1
+  22:Core/Src/main_pwm.c ****                         ((a >> 2) & 4UL) | ((b >> 1) & 8UL);
+ 199              		.loc 1 22 48 view .LVU49
+ 200 006c 9808     		lsrs	r0, r3, #2
+  22:Core/Src/main_pwm.c ****                         ((a >> 2) & 4UL) | ((b >> 1) & 8UL);
+ 201              		.loc 1 22 54 view .LVU50
+ 202 006e 00F00200 		and	r0, r0, #2
+  22:Core/Src/main_pwm.c ****                         ((a >> 2) & 4UL) | ((b >> 1) & 8UL);
+ 203              		.loc 1 22 42 view .LVU51
+ 204 0072 0443     		orrs	r4, r4, r0
+  23:Core/Src/main_pwm.c ****         uint32_t pressed = keys & ~previous;
+ 205              		.loc 1 23 29 view .LVU52
+ 206 0074 9208     		lsrs	r2, r2, #2
+ 207              	.LVL15:
+  23:Core/Src/main_pwm.c ****         uint32_t pressed = keys & ~previous;
+ 208              		.loc 1 23 35 view .LVU53
+ 209 0076 02F00402 		and	r2, r2, #4
+  22:Core/Src/main_pwm.c ****                         ((a >> 2) & 4UL) | ((b >> 1) & 8UL);
+ 210              		.loc 1 22 61 view .LVU54
+ 211 007a 1443     		orrs	r4, r4, r2
+  23:Core/Src/main_pwm.c ****         uint32_t pressed = keys & ~previous;
+ 212              		.loc 1 23 48 view .LVU55
+ 213 007c 5B08     		lsrs	r3, r3, #1
+ 214              	.LVL16:
+  23:Core/Src/main_pwm.c ****         uint32_t pressed = keys & ~previous;
+ 215              		.loc 1 23 54 view .LVU56
+ 216 007e 03F00803 		and	r3, r3, #8
+  22:Core/Src/main_pwm.c ****                         ((a >> 2) & 4UL) | ((b >> 1) & 8UL);
+ 217              		.loc 1 22 18 view .LVU57
+ 218 0082 1C43     		orrs	r4, r4, r3
+ 219              	.LVL17:
+  24:Core/Src/main_pwm.c ****         previous = keys;
+ 220              		.loc 1 24 9 is_stmt 1 view .LVU58
+  24:Core/Src/main_pwm.c ****         previous = keys;
+ 221              		.loc 1 24 18 is_stmt 0 view .LVU59
+ 222 0084 24EA0103 		bic	r3, r4, r1
+ 223              	.LVL18:
+  25:Core/Src/main_pwm.c **** 
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccrRGYoN.s 			page 6
+
+
+ 224              		.loc 1 25 9 is_stmt 1 view .LVU60
+  27:Core/Src/main_pwm.c ****         if ((pressed & 2UL) && count > 0) --count; // К2: убрать LED.
+ 225              		.loc 1 27 9 view .LVU61
+  27:Core/Src/main_pwm.c ****         if ((pressed & 2UL) && count > 0) --count; // К2: убрать LED.
+ 226              		.loc 1 27 12 is_stmt 0 view .LVU62
+ 227 0088 13F0010F 		tst	r3, #1
+ 228 008c C7D0     		beq	.L7
+  27:Core/Src/main_pwm.c ****         if ((pressed & 2UL) && count > 0) --count; // К2: убрать LED.
+ 229              		.loc 1 27 29 discriminator 1 view .LVU63
+ 230 008e 052D     		cmp	r5, #5
+ 231 0090 C5D8     		bhi	.L7
+  27:Core/Src/main_pwm.c ****         if ((pressed & 2UL) && count > 0) --count; // К2: убрать LED.
+ 232              		.loc 1 27 43 is_stmt 1 discriminator 2 view .LVU64
+ 233 0092 0135     		adds	r5, r5, #1
+ 234              	.LVL19:
+  27:Core/Src/main_pwm.c ****         if ((pressed & 2UL) && count > 0) --count; // К2: убрать LED.
+ 235              		.loc 1 27 43 is_stmt 0 discriminator 2 view .LVU65
+ 236 0094 C3E7     		b	.L7
+ 237              	.LVL20:
+ 238              	.L14:
+  37:Core/Src/main_pwm.c ****             delay(bright);
+ 239              		.loc 1 37 13 is_stmt 1 view .LVU66
+ 240 0096 0B49     		ldr	r1, .L16+8
+ 241              	.LVL21:
+  37:Core/Src/main_pwm.c ****             delay(bright);
+ 242              		.loc 1 37 13 is_stmt 0 view .LVU67
+ 243 0098 8A69     		ldr	r2, [r1, #24]
+ 244 009a 1343     		orrs	r3, r3, r2
+ 245              	.LVL22:
+  37:Core/Src/main_pwm.c ****             delay(bright);
+ 246              		.loc 1 37 13 view .LVU68
+ 247 009c 8B61     		str	r3, [r1, #24]
+  38:Core/Src/main_pwm.c ****         }
+ 248              		.loc 1 38 13 is_stmt 1 view .LVU69
+ 249 009e 4046     		mov	r0, r8
+ 250 00a0 FFF7FEFF 		bl	delay
+ 251              	.LVL23:
+ 252 00a4 D8E7     		b	.L11
+ 253              	.L15:
+  41:Core/Src/main_pwm.c ****             SET_BIT(GPIOC->BSRR, 0xFC0UL << 16); // Выключить все шесть LED.
+ 254              		.loc 1 41 13 view .LVU70
+ 255 00a6 074A     		ldr	r2, .L16+8
+ 256 00a8 9369     		ldr	r3, [r2, #24]
+ 257 00aa 43F07C63 		orr	r3, r3, #264241152
+ 258 00ae 9361     		str	r3, [r2, #24]
+  42:Core/Src/main_pwm.c ****             delay(T - bright);
+ 259              		.loc 1 42 13 view .LVU71
+ 260 00b0 A7EB0800 		sub	r0, r7, r8
+ 261 00b4 FFF7FEFF 		bl	delay
+ 262              	.LVL24:
+ 263 00b8 D0E7     		b	.L12
+ 264              	.L17:
+ 265 00ba 00BF     		.align	2
+ 266              	.L16:
+ 267 00bc 00000000 		.word	.LANCHOR0
+ 268 00c0 00000240 		.word	1073872896
+ 269 00c4 00080240 		.word	1073874944
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccrRGYoN.s 			page 7
+
+
+ 270              	.LBE3:
+ 271              		.cfi_endproc
+ 272              	.LFE131:
+ 274              		.section	.rodata
+ 275              		.align	2
+ 276              		.set	.LANCHOR0,. + 0
+ 277              	.LC0:
+ 278 0000 00350C00 		.word	800000
+ 279 0004 801A0600 		.word	400000
+ 280 0008 400D0300 		.word	200000
+ 281 000c A0860100 		.word	100000
+ 282 0010 50C30000 		.word	50000
+ 283              		.text
+ 284              	.Letext0:
+ 285              		.file 2 "C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/machine/_default_ty
+ 286              		.file 3 "C:/STM/Tools/xpack-arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/sys/_stdint.h"
+ 287              		.file 4 "CMSIS/Devices/STM32F4xx/Inc/STM32F429xx/stm32f429xx.h"
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccrRGYoN.s 			page 8
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 main_pwm.c
+C:\Users\user\AppData\Local\Temp\ccrRGYoN.s:21     .text.delay:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccrRGYoN.s:27     .text.delay:00000000 delay
+C:\Users\user\AppData\Local\Temp\ccrRGYoN.s:70     .text.main:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccrRGYoN.s:76     .text.main:00000000 main
+C:\Users\user\AppData\Local\Temp\ccrRGYoN.s:267    .text.main:000000bc $d
+C:\Users\user\AppData\Local\Temp\ccrRGYoN.s:275    .rodata:00000000 $d
+
+UNDEFINED SYMBOLS
+pwm_gpio_init

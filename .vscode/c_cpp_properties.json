@@ -3,7 +3,8 @@
         {
             "name": "STM32 F429ZI",
             "includePath": [
-                "${workspaceFolder}/**"
+                "${workspaceFolder}/**",
+                "${workspaceFolder}/CMSIS/Devices"
             ],
             "defines": [
                 "STM32F429xx"
